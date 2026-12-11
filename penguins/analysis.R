@@ -82,3 +82,4 @@ ci <- quantile(diffs, c(0.025, 0.975))
 cat("Gentoo, male - female:", obs, "g, 95% CI", ci[1], "-", ci[2], "\n")
 write.csv(data.frame(estimate = obs, lower = ci[1], upper = ci[2]),
           "results/gentoo_boot.csv", row.names = FALSE)
+
