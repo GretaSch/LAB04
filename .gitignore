@@ -3,3 +3,6 @@ __MACOSX/
 .Rhistory
 .RData
 .Rproj.user/
+__pycache__/
+.venv/
+.pytest_cache/

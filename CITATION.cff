@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "penguins-py: Python port of an R analysis of Palmer penguins"
+authors:
+  - family-names: Schiappacasse
+    given-names: Greta
+version: 0.1.0
+date-released: 2026-12-11
+license: MIT
+repository-code: "https://github.com/GretaSch/LAB04"

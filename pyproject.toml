@@ -1,7 +1,7 @@
 [project]
 name = "penguins-py"
 version = "0.1.0"
-description = "Add your description here"
+description = "Python port of an R analysis of Palmer penguins body measurements"
 readme = "README.md"
 authors = [
     { name = "Greta Schiappacasse", email = "greta.schiappacasse@studenti.unipd" }
