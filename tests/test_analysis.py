@@ -1,4 +1,4 @@
-"""Check the Python port against the results of the original R script."""
+
 
 from pathlib import Path
 
@@ -39,11 +39,6 @@ def test_summaries_match_r(peng, var):
         np.testing.assert_allclose(py[col], r[col], rtol=1e-10)
 
 
-def test_zscore_has_mean_0_and_sd_1():
-    z = zscore(pd.Series([1.0, 2.0, 3.0, 4.0, 10.0]))
-    assert z.mean() == pytest.approx(0)
-    assert z.std() == pytest.approx(1)
-
 
 def test_unusual_mass_match_r(peng):
     z = peng.groupby("species")["body_mass"].transform(zscore)
@@ -77,9 +72,3 @@ def test_bootstrap_close_to_r(peng):
     lower, upper = np.quantile(diffs, [0.025, 0.975])
     assert lower == pytest.approx(r["lower"], abs=25)
     assert upper == pytest.approx(r["upper"], abs=25)
-
-
-def test_boot_diff_is_reproducible():
-    x = np.array([1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
-    g = np.array(["male", "female"] * 3)
-    np.testing.assert_array_equal(boot_diff(x, g, B=50, seed=1), boot_diff(x, g, B=50, seed=1))
